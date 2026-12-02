@@ -63,7 +63,7 @@ jobs:
     name: Sign, notarize, verify, and publish
     needs: check
     if: needs.check.outputs.should_release == 'true'
-    runs-on: macos-15
+    runs-on: macos-15-intel
     environment: apple-signing
     permissions:
       contents: write

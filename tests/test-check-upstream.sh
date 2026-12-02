@@ -287,4 +287,8 @@ assert_eq "$(get_field "$GH_OUT_CONTENT" commit_sha)" "$MOCK_SHA" "Test 5 derefe
 assert_eq "$(get_field "$GH_OUT_CONTENT" tag)" "v2.1.1" "Test 5 tag"
 pass "annotated tag dereferencing and GITHUB_OUTPUT writing succeed"
 
+WORKFLOW_RUNS_ON="$(ruby -ryaml -e 'doc = YAML.load_file(ARGV[0]); puts doc.dig("jobs", "sign-and-release", "runs-on")' "$REPO_ROOT/.github/workflows/release.yml")"
+assert_eq "$WORKFLOW_RUNS_ON" "macos-15-intel" "Workflow sign-and-release runs-on avoids congested arm64 pool"
+pass "release.yml targets macos-15-intel runner pool"
+
 echo "ALL $PASS_COUNT TESTS PASSED"
