@@ -240,6 +240,7 @@ jobs:
         env:
           VERSION: ${{ needs.check.outputs.version }}
           SIGNING_IDENTITY: ${{ steps.keychain.outputs.signing_identity }}
+          RESIGN_SKIP_APPLESCRIPT: '1'
         run: |
           UPSTREAM_DIR="$RUNNER_TEMP/upstream"
           for arch in arm64 x86_64; do
